@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EducacionPE - Plataforma LMS</title>
+    <style>
+        :root {
+            --primary: #e3001b;
+            --secondary: #004b87;
+            --dark: #1a1a1a;
+            --light: #f4f7f6;
+            --success: #28a745;
+            --info: #17a2b8;
+            --warning: #ffc107;
+            --ai-bg: #eef2f5;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --card-bg: white;
+            --border-color: #eee;
+        }
+
+        /* MODO OSCURO DINÁMICO */
+        body.dark-mode {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --card-bg: #1e1e1e;
+            --border-color: #333;
+            --ai-bg: #2a3b4c;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            transition: background 0.3s;
+        }
+
+        .wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 1100px;
+            transition: 0.3s;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        h1 span {
+            color: var(--primary);
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            font-size: 15px;
+        }
+
+        .btn-main {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .btn-main:hover {
+            background: #b30015;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #ccc;
+            color: var(--text-color);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .btn-icon {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        select,
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 20px 0;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .header-dash {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .top-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .stats-panel {
+            display: flex;
+            gap: 15px;
+            background: var(--dark);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .level-badge {
+            background: var(--warning);
+            color: var(--dark);
+            padding: 10px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+
+        .streak-badge {
+            background: #ff5722;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            height: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-fill {
+            width: 0%;
+            background: var(--success);
+            height: 100%;
+            transition: width 0.6s ease;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .card {
+            border: 2px solid var(--border-color);
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            transition: 0.2s;
+            position: relative;
+            background: var(--card-bg);
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        .completed-badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: var(--success);
+            color: white;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .quiz-area {
+            background: var(--card-bg);
+            padding: 25px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+        }
+
+        .diff-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .diff-basic {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .diff-mid {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .diff-hard {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .option {
+            background: var(--bg-color);
+            border: 2px solid var(--border-color);
+            padding: 15px;
+            margin: 8px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.2s;
+            color: var(--text-color);
+        }
+
+        .option:hover:not(.locked) {
+            border-color: var(--secondary);
+        }
+
+        .locked {
+            pointer-events: none;
+        }
+
+        .correct {
+            background: #d4edda !important;
+            border-color: var(--success) !important;
+            color: #155724 !important;
+            font-weight: bold;
+        }
+
+        .incorrect {
+            background: #f8d7da !important;
+            border-color: var(--primary) !important;
+            color: #721c24 !important;
+            font-weight: bold;
+        }
+
+        .ai-tutor {
+            background: var(--ai-bg);
+            border-left: 5px solid var(--info);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        #levelUpModal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 400px;
+            color: var(--text-color);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="levelUpModal" class="hidden">
+        <div class="modal-content">
+            <h1 style="font-size: 50px; margin:0;">📈</h1>
+            <h2 style="color: var(--success);">¡Subiste al Nivel <span id="newLevelText"></span>!</h2>
+            <p>Has desbloqueado problemas más desafiantes. ¡Sigue así!</p>
+            <button class="btn-main" onclick="closeModal()">Continuar</button>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <div id="login" class="container">
+            <h1 style="text-align:center">Edu<span>Perú</span> Ultimate</h1>
+            <p style="text-align:center; color:gray;">Tu academia personal adaptativa de 1° a 5°.</p>
+            <input type="text" id="user" placeholder="Escribe tu nombre">
+            <button class="btn-main" onclick="show('setup')">Ingresar</button>
+        </div>
+
+        <div id="setup" class="container hidden">
+            <h2>Configuración Escolar</h2>
+            <label><b>Selecciona tu Grado Actual:</b></label>
+            <select id="gradeSelect">
+                <option value="1">1° de Secundaria</option>
+                <option value="2">2° de Secundaria</option>
+                <option value="3">3° de Secundaria</option>
+                <option value="4">4° de Secundaria</option>
+                <option value="5">5° de Secundaria (Pre-U)</option>
+            </select>
+            <button class="btn-main" onclick="initApp()">Crear mi Perfil</button>
+        </div>
+
+        <div id="dash" class="container hidden">
+            <div class="header-dash">
+                <div>
+                    <h2 style="margin:0;">Hola, <span id="displayUser"></span> 👋</h2>
+                    <span style="color:gray;"><b id="displayGrade"></b>° de Secundaria</span>
+                </div>
+                <div class="top-controls">
+                    <button class="btn-icon" onclick="toggleTheme()" title="Modo Oscuro">🌗</button>
+                    <button class="btn-outline" onclick="resetData()" style="padding: 8px 12px;">Reiniciar todo</button>
+                </div>
+            </div>
+
+            <div class="stats-panel">
+                <div class="level-badge">Nivel <span id="userLevel">1</span></div>
+                <div class="streak-badge">🔥 <span id="streakDays">0</span> Días Seguidos</div>
+                <div style="flex-grow: 1; min-width: 200px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px;">
+                        <span>XP para subir</span>
+                        <span><b id="xpPoints">0</b>/50</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="xpBar" class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Tus Cursos:</h3>
+            <div class="grid">
+                <div class="card" onclick="startCourse('mat')">
+                    <div class="completed-badge" id="badge-mat">LISTO</div>🧮 Matemáticas
+                </div>
+                <div class="card" onclick="startCourse('com')">
+                    <div class="completed-badge" id="badge-com">LISTO</div>📖 Comunicación
+                </div>
+                <div class="card" onclick="startCourse('cie')">
+                    <div class="completed-badge" id="badge-cie">LISTO</div><span id="cieTitle">🔬 Ciencias</span>
+                </div>
+                <div class="card" onclick="startCourse('soc')">
+                    <div class="completed-badge" id="badge-soc">LISTO</div>🌍 CC. Sociales
+                </div>
+                <div class="card" onclick="startCourse('inf')">
+                    <div class="completed-badge" id="badge-inf">LISTO</div>💻 Informática
+                </div>
+            </div>
+        </div>
+
+        <div id="study" class="container hidden">
+            <button class="btn-outline" onclick="show('dash')">⬅ Volver</button>
+            <h2 id="courseTitle" style="color: var(--primary); margin: 15px 0 15px 0;">Curso</h2>
+
+            <div class="quiz-area" id="quizContainer">
+                <div id="diffBadge" class="diff-badge">⭐ Dificultad</div>
+                <p id="qProgress" style="font-size: 14px; color:gray; margin:0 0 10px 0;"></p>
+                <p id="qText" style="font-weight:bold; font-size: 18px; margin-top:0;"></p>
+                <div id="options"></div>
+
+                <div id="aiTutor" class="ai-tutor">
+                    <h4 style="margin:0 0 8px 0; color:var(--secondary);">🤖 Tutor IA dice:</h4>
+                    <p id="aiExplanation" style="margin:0;"></p>
+                </div>
+
+                <button id="nextBtn" class="btn-secondary hidden" onclick="nextQuestion()">Siguiente Reto ➔</button>
+            </div>
+
+            <div id="completedMsg" class="hidden" style="text-align: center; padding: 30px;">
+                <h2 style="color: var(--success);">¡Misión Cumplida! 🎉</h2>
+                <p>Has superado la dificultad máxima de este curso para tu grado.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let userStats = {
+            name: '', grade: 1, xp: 0, level: 1,
+            progress: { mat: 0, com: 0, cie: 0, soc: 0, inf: 0 },
+            lastLogin: '', streak: 0, dark: false
+        };
+        let currentSubject = '';
+
+        // BASE DE DATOS MASIVA (Simplificada para mantener código ágil pero cubre 1-5)
+        const db = {
+            mat: {
+                name: "Matemáticas",
+                questions: {
+                    1: [
+                        { diff: "Básico", class: "diff-basic", q: "Resuelve: -5 + 8", o: ["-3", "3", "13"], a: 1, exp: "Signos diferentes se restan y manda el signo del mayor (+)." },
+                        { diff: "Intermedio", class: "diff-mid", q: "2x + 4 = 10", o: ["3", "5", "14"], a: 0, exp: "10 - 4 = 6. Luego 6 / 2 = 3." },
+                        { diff: "Avanzado", class: "diff-hard", q: "Área de un triángulo de base 6 y altura 4:", o: ["24", "10", "12"], a: 2, exp: "Fórmula: (Base * Altura) / 2. (6 * 4) / 2 = 12." }
+                    ],
+                    2: [
+                        { diff: "Básico", class: "diff-basic", q: "Convierte 1/4 a decimal", o: ["0.4", "0.25", "1.4"], a: 1, exp: "Si divides 1 entre 4 obtienes 0.25." },
+                        { diff: "Intermedio", class: "diff-mid", q: "Halla x: 3(x - 2) = 9", o: ["5", "3", "1"], a: 0, exp: "Distribuyes: 3x - 6 = 9. 3x = 15. x = 5." },
+                        { diff: "Avanzado", class: "diff-hard", q: "√144 + 3²", o: ["15", "21", "24"], a: 1, exp: "Raíz de 144 es 12. 3 al cuadrado es 9. 12 + 9 = 21." }
+                    ],
+                    3: [
+                        { diff: "Básico", class: "diff-basic", q: "(a³)(a²)", o: ["a^6", "a^5", "a^1"], a: 1, exp: "En multiplicación de bases iguales, los exponentes se suman (3+2=5)." },
+                        { diff: "Intermedio", class: "diff-mid", q: "Factoriza: x² - 25", o: ["(x-5)(x-5)", "(x-25)(x+1)", "(x+5)(x-5)"], a: 2, exp: "Es una diferencia de cuadrados perfectos." },
+                        { diff: "Avanzado", class: "diff-hard", q: "En un triángulo rectángulo, catetos 3 y 4. ¿Hipotenusa?", o: ["5", "7", "25"], a: 0, exp: "Teorema de Pitágoras: c² = a² + b². c² = 9 + 16 = 25. c = 5." }
+                    ],
+                    4: [
+                        { diff: "Básico", class: "diff-basic", q: "Sen(30°)", o: ["1/2", "√3/2", "1"], a: 0, exp: "Por triángulo notable de 30° y 60°, el cateto opuesto a 30° es la mitad de la hipotenusa." },
+                        { diff: "Intermedio", class: "diff-mid", q: "Log en base 2 de 8 es:", o: ["4", "3", "16"], a: 1, exp: "¿A qué exponente elevas el 2 para que dé 8? 2³ = 8." },
+                        { diff: "Avanzado", class: "diff-hard", q: "Vértice de la parábola y = x² - 4x + 4", o: ["(2, 0)", "(0, 4)", "(-2, 0)"], a: 0, exp: "x = -b/2a = 4/2 = 2. Si x=2, y = 4 - 8 + 4 = 0." }
+                    ],
+                    5: [
+                        { diff: "Básico", class: "diff-basic", q: "Derivada de f(x) = x⁴", o: ["4x³", "x³", "4x"], a: 0, exp: "El exponente 4 baja a multiplicar y se le resta 1 al original." },
+                        { diff: "Intermedio", class: "diff-mid", q: "Lim x->2 de (x²-4)/(x-2)", o: ["0", "4", "Indeterminado"], a: 1, exp: "Factorizando (x-2)(x+2) y simplificando, queda Lim x->2 de (x+2) = 4." },
+                        { diff: "Avanzado", class: "diff-hard", q: "Integral de Cos(x) dx", o: ["-Sen(x) + C", "Sen(x) + C", "-Cos(x) + C"], a: 1, exp: "La derivada de Sen(x) es Cos(x), por ende la integral es Sen(x) + C." }
+                    ]
+                }
+            },
+            cie: {
+                name: "Ciencias", // Nombre base, cambia por grado
+                questions: {
+                    1: [
+                        { diff: "Básico", class: "diff-basic", q: "¿Qué gas respiramos para vivir?", o: ["Dióxido de Carbono", "Oxígeno", "Nitrógeno"], a: 1, exp: "El O2 (Oxígeno) es vital para la respiración celular." },
+                        { diff: "Intermedio", class: "diff-mid", q: "¿Qué órgano bombea la sangre?", o: ["Cerebro", "Pulmones", "Corazón"], a: 2, exp: "El corazón actúa como el motor central del sistema circulatorio." },
+                        { diff: "Avanzado", class: "diff-hard", q: "Células vegetales tienen algo que las animales no:", o: ["Núcleo", "Pared Celular", "Mitocondrias"], a: 1, exp: "La pared celular (de celulosa) y los cloroplastos son exclusivos de las plantas." }
+                    ],
+                    // Saltamos al 3 para mostrar progresión (el código mapea 2->2, 4->4 si los defines)
+                    3: [
+                        { diff: "Básico", class: "diff-basic", q: "Símbolo químico del Oro", o: ["Or", "Au", "Ag"], a: 1, exp: "Viene del latín 'Aurum'." },
+                        { diff: "Intermedio", class: "diff-mid", q: "Partícula del átomo con carga neutra:", o: ["Electrón", "Protón", "Neutrón"], a: 2, exp: "Los neutrones están en el núcleo y no tienen carga." },
+                        { diff: "Avanzado", class: "diff-hard", q: "Enlace donde se comparten electrones:", o: ["Iónico", "Metálico", "Covalente"], a: 2, exp: "El covalente une no metales compartiendo electrones." }
+                    ],
+                    5: [
+                        { diff: "Básico", class: "diff-basic", q: "Fórmula de la Segunda Ley de Newton", o: ["F=m*a", "E=mc²", "V=d/t"], a: 0, exp: "Fuerza = masa * aceleración." },
+                        { diff: "Intermedio", class: "diff-mid", q: "Unidad de medida de la Resistencia Eléctrica:", o: ["Voltios", "Amperios", "Ohmios (Ω)"], a: 2, exp: "El Ohmio mide la oposición al flujo de corriente." },
+                        { diff: "Avanzado", class: "diff-hard", q: "En un movimiento parabólico, ¿cuál es la aceleración en el eje Y?", o: ["0", "Gravedad (g)", "Constante horizontal"], a: 1, exp: "En Y, el cuerpo sufre la aceleración de la gravedad hacia abajo." }
+                    ]
+                }
+            },
+            com: {
+                name: "Comunicación",
+                questions: {
+                    1: [
+                        { diff: "Básico", class: "diff-basic", q: "¿Qué tipo de palabra es 'Corazón'?", o: ["Aguda", "Grave", "Esdrújula"], a: 0, exp: "Lleva tilde en la última sílaba y termina en N." },
+                        { diff: "Intermedio", class: "diff-mid", q: "Sustantivo colectivo de 'perro':", o: ["Perros", "Jauría", "Manada"], a: 1, exp: "Jauría designa un conjunto de perros." },
+                        { diff: "Avanzado", class: "diff-hard", q: "Obra que narra la Guerra de Troya:", o: ["La Odisea", "La Eneida", "La Ilíada"], a: 2, exp: "Escrita por Homero, canta la cólera de Aquiles." }
+                    ],
+                    3: [
+                        { diff: "Básico", class: "diff-basic", q: "Autor de 'Tradiciones Peruanas':", o: ["César Vallejo", "Ricardo Palma", "Mario Vargas Llosa"], a: 1, exp: "Ricardo Palma creó este género único." },
+                        { diff: "Intermedio", class: "diff-mid", q: "Figura literaria 'Tus ojos son como luceros':", o: ["Metáfora", "Símil", "Hipérbole"], a: 1, exp: "Usa la palabra 'como', estableciendo una comparación expresa." },
+                        { diff: "Avanzado", class: "diff-hard", q: "Movimiento literario de Rubén Darío:", o: ["Romanticismo", "Modernismo", "Vanguardismo"], a: 1, exp: "Darío es el máximo exponente del Modernismo latinoamericano." }
+                    ],
+                    5: [
+                        { diff: "Básico", class: "diff-basic", q: "¿Qué autor peruano ganó el Nobel en 2010?", o: ["Julio Ramón Ribeyro", "Mario Vargas Llosa", "Ciro Alegría"], a: 1, exp: "Por su cartografía de las estructuras de poder." },
+                        { diff: "Intermedio", class: "diff-mid", q: "Obra cumbre de Gabriel García Márquez:", o: ["Rayuela", "Cien años de soledad", "Pedro Páramo"], a: 1, exp: "Máximo exponente del Realismo Mágico." },
+                        { diff: "Avanzado", class: "diff-hard", q: "En la oración 'La casa fue construida por el albañil', ¿cuál es el sujeto?", o: ["El albañil", "La casa", "Fue construida"], a: 1, exp: "Es una oración en voz pasiva. 'La casa' es el sujeto paciente." }
+                    ]
+                }
+            },
+            soc: {
+                name: "CC. Sociales",
+                questions: {
+                    1: [
+                        { diff: "Básico", class: "diff-basic", q: "¿Quién descubrió América?", o: ["Pizarro", "Colón", "Magallanes"], a: 1, exp: "Cristóbal Colón llegó en 1492." },
+                        { diff: "Intermedio", class: "diff-mid", q: "Cultura preincaica famosa por sus líneas en el desierto:", o: ["Paracas", "Mochica", "Nasca"], a: 2, exp: "Las Líneas de Nasca en Ica." },
+                        { diff: "Avanzado", class: "diff-hard", q: "Océano al oeste de Perú:", o: ["Atlántico", "Pacífico", "Índico"], a: 1, exp: "El Océano Pacífico baña todas nuestras costas." }
+                    ],
+                    5: [
+                        { diff: "Básico", class: "diff-basic", q: "Moneda oficial de la Unión Europea:", o: ["Dólar", "Libra", "Euro"], a: 2, exp: "Implementado en 1999." },
+                        { diff: "Intermedio", class: "diff-mid", q: "¿Qué evento inició la Primera Guerra Mundial?", o: ["Invasión a Polonia", "Asesinato del Archiduque Francisco Fernando", "Caída del Muro de Berlín"], a: 1, exp: "Ocurrió en Sarajevo en 1914." },
+                        { diff: "Avanzado", class: "diff-hard", q: "En economía, si hay mucha demanda y poca oferta, el precio:", o: ["Baja", "Sube", "Se mantiene"], a: 1, exp: "Ley básica de oferta y demanda: la escasez eleva el valor." }
+                    ]
+                }
+            },
+            inf: {
+                name: "Informática",
+                questions: {
+                    1: [
+                        { diff: "Básico", class: "diff-basic", q: "Parte de la PC que puedes tocar físicamente:", o: ["Software", "Hardware", "Malware"], a: 1, exp: "Hard (duro), refiere a lo físico: teclado, monitor." },
+                        { diff: "Intermedio", class: "diff-mid", q: "Comando para Deshacer una acción:", o: ["Ctrl+C", "Ctrl+Z", "Ctrl+V"], a: 1, exp: "Ctrl+Z deshace tu último movimiento." },
+                        { diff: "Avanzado", class: "diff-hard", q: "¿Qué significa 'URL'?", o: ["Universal RAM Locator", "Uniform Resource Locator", "Unidad de Red Local"], a: 1, exp: "Es la dirección web que escribes en el navegador." }
+                    ],
+                    5: [
+                        { diff: "Básico", class: "diff-basic", q: "¿Qué es Python?", o: ["Un virus", "Un lenguaje de programación", "Un componente de red"], a: 1, exp: "Es uno de los lenguajes más populares para IA y datos." },
+                        { diff: "Intermedio", class: "diff-mid", q: "¿Qué función tiene una tabla en SQL?", o: ["Diseñar la web", "Almacenar datos relacionales", "Hackear sistemas"], a: 1, exp: "SQL es para bases de datos relacionales organizadas en tablas." },
+                        { diff: "Avanzado", class: "diff-hard", q: "En Inteligencia Artificial, ¿qué es un 'Prompt'?", o: ["La respuesta del bot", "El servidor", "La instrucción de texto que el usuario da a la IA"], a: 2, exp: "Es el comando inicial para guiar la generación de la IA." }
+                    ]
+                }
+            }
+        };
+
+        // RUTINA DE INICIO Y GUARDADO
+        window.onload = () => {
+            const saved = localStorage.getItem('eduUltima');
+            if (saved) {
+                userStats = JSON.parse(saved);
+                checkStreak();
+                if (userStats.name) {
+                    applyTheme();
+                    updateUI();
+                    show('dash');
+                }
+            }
+        };
+
+        function show(id) {
+            document.querySelectorAll('.container').forEach(c => c.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function initApp() {
+            const u = document.getElementById('user').value;
+            if (!u) return alert("Ingresa tu nombre.");
+            userStats.name = u;
+            userStats.grade = parseInt(document.getElementById('gradeSelect').value);
+            userStats.lastLogin = new Date().toDateString();
+            userStats.streak = 1;
+
+            save();
+            applyTheme();
+            updateUI();
+            show('dash');
+        }
+
+        // SISTEMA DE RACHA (STREAK)
+        function checkStreak() {
+            const today = new Date().toDateString();
+            if (userStats.lastLogin && userStats.lastLogin !== today) {
+                let last = new Date(userStats.lastLogin);
+                let current = new Date(today);
+                let diffTime = Math.abs(current - last);
+                let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+                if (diffDays === 1) {
+                    userStats.streak++;
+                } else if (diffDays > 1) {
+                    userStats.streak = 1; // Perdió la racha
+                }
+                userStats.lastLogin = today;
+                save();
+            }
+        }
+
+        function toggleTheme() {
+            userStats.dark = !userStats.dark;
+            applyTheme();
+            save();
+        }
+
+        function applyTheme() {
+            if (userStats.dark) document.body.classList.add('dark-mode');
+            else document.body.classList.remove('dark-mode');
+        }
+
+        function save() { localStorage.setItem('eduUltima', JSON.stringify(userStats)); }
+        function resetData() { localStorage.removeItem('eduUltima'); location.reload(); }
+
+        function updateUI() {
+            document.getElementById('displayUser').innerText = userStats.name;
+            document.getElementById('displayGrade').innerText = userStats.grade;
+            document.getElementById('userLevel').innerText = userStats.level;
+            document.getElementById('streakDays').innerText = userStats.streak;
+
+            let xp = userStats.xp % 50;
+            document.getElementById('xpPoints').innerText = xp;
+            document.getElementById('xpBar').style.width = ((xp / 50) * 100) + "%";
+
+            // Materias Dinámicas: Si es 4° o 5°, Ciencias = Física/Química
+            if (userStats.grade >= 4) {
+                document.getElementById('cieTitle').innerText = "🧪 Física y Química";
+                db.cie.name = "Física y Química";
+            } else {
+                document.getElementById('cieTitle').innerText = "🔬 Ciencias (CTA)";
+                db.cie.name = "Ciencias (CTA)";
+            }
+
+            // Fallback: Si un grado no tiene preguntas específicas en este prototipo, hereda del anterior
+            ['mat', 'com', 'cie', 'soc', 'inf'].forEach(sub => {
+                let g = userStats.grade;
+                while (!db[sub].questions[g] && g > 1) g--; // Busca el grado más cercano hacia abajo
+
+                let totalQs = db[sub].questions[g].length;
+                if (userStats.progress[sub] >= totalQs) {
+                    document.getElementById('badge-' + sub).style.display = 'block';
+                }
+            });
+        }
+
+        function startCourse(sub) {
+            currentSubject = sub;
+            let g = userStats.grade;
+            while (!db[sub].questions[g] && g > 1) g--; // Ajuste dinámico de grado si no existe (para prototipo)
+
+            document.getElementById('courseTitle').innerText = db[sub].name;
+
+            let qIndex = userStats.progress[sub] || 0;
+            const questions = db[sub].questions[g];
+
+            if (qIndex >= questions.length) {
+                document.getElementById('quizContainer').classList.add('hidden');
+                document.getElementById('completedMsg').classList.remove('hidden');
+            } else {
+                document.getElementById('quizContainer').classList.remove('hidden');
+                document.getElementById('completedMsg').classList.add('hidden');
+                loadQuestion(g, qIndex);
+            }
+            show('study');
+        }
+
+        function loadQuestion(grade, index) {
+            const qData = db[currentSubject].questions[grade][index];
+
+            let badge = document.getElementById('diffBadge');
+            badge.className = "diff-badge " + qData.class;
+            badge.innerText = "⭐ Nivel: " + qData.diff;
+
+            document.getElementById('qProgress').innerText = `Problema ${index + 1} de ${db[currentSubject].questions[grade].length}`;
+            document.getElementById('qText').innerText = qData.q;
+            document.getElementById('aiTutor').style.display = 'none';
+            document.getElementById('nextBtn').classList.add('hidden');
+
+            const optDiv = document.getElementById('options');
+            optDiv.innerHTML = "";
+
+            qData.o.forEach((opt, i) => {
+                const div = document.createElement('div');
+                div.className = "option";
+                div.innerText = opt;
+                div.onclick = () => checkAnswer(i, div, qData);
+                optDiv.appendChild(div);
+            });
+        }
+
+        function checkAnswer(selectedIndex, el, qData) {
+            const opts = document.getElementById('options').children;
+            for (let o of opts) o.classList.add('locked');
+
+            if (selectedIndex === qData.a) {
+                el.classList.add('correct');
+                addXP(10);
+            } else {
+                el.classList.add('incorrect');
+                opts[qData.a].classList.add('correct');
+                document.getElementById('aiExplanation').innerText = qData.exp;
+                document.getElementById('aiTutor').style.display = 'block';
+            }
+
+            userStats.progress[currentSubject]++;
+            save();
+            document.getElementById('nextBtn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            let g = userStats.grade;
+            while (!db[currentSubject].questions[g] && g > 1) g--;
+            const qIndex = userStats.progress[currentSubject];
+            const questions = db[currentSubject].questions[g];
+
+            if (qIndex < questions.length) {
+                loadQuestion(g, qIndex);
+            } else {
+                updateUI();
+                show('dash');
+            }
+        }
+
+        function addXP(amount) {
+            let oldLevel = userStats.level;
+            userStats.xp += amount;
+            userStats.level = Math.floor(userStats.xp / 50) + 1;
+
+            updateUI();
+            save();
+
+            if (userStats.level > oldLevel) {
+                setTimeout(() => {
+                    document.getElementById('newLevelText').innerText = userStats.level;
+                    document.getElementById('levelUpModal').classList.remove('hidden');
+                }, 600);
+            }
+        }
+
+        function closeModal() { document.getElementById('levelUpModal').classList.add('hidden'); }
+    </script>
+</body>
+
+</html>
